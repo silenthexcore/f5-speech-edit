@@ -1,0 +1,14 @@
+# 文本文件按仓库内的 LF 存储、检出时按平台转换
+* text=auto
+
+# 批处理脚本必须是 GBK 编码 + CRLF 换行（cmd.exe 依赖），禁止 Git 转换换行
+*.bat -text
+*.cmd -text
+
+# Inno Setup 脚本 / 语言文件必须是 UTF-8 BOM，按原样保存
+*.iss -text
+*.isl -text
+
+# 二进制资源
+*.png binary
+*.ico binary

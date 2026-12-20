@@ -1,0 +1,40 @@
+# 构建产物 / 安装包
+build/
+dist/
+*.spec.bak
+*.toc
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+venv.broken/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 运行时 / 临时文件
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# 本地环境变量（可能含密钥）
+.env
+.env.*
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

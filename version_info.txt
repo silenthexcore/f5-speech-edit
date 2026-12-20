@@ -1,0 +1,29 @@
+# UTF-8
+# Windows 文件版本信息（PyInstaller 打包时读取）
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 3, 4, 0),
+    prodvers=(1, 3, 4, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        u'080404b0',
+        [StringStruct(u'CompanyName', u'F5SpeechEdit'),
+         StringStruct(u'FileDescription', u'F5-TTS 语音编辑'),
+         StringStruct(u'FileVersion', u'1.3.4.0'),
+         StringStruct(u'InternalName', u'F5SpeechEdit'),
+         StringStruct(u'LegalCopyright', u'MIT License'),
+         StringStruct(u'OriginalFilename', u'F5SpeechEdit.exe'),
+         StringStruct(u'ProductName', u'F5-TTS 语音编辑'),
+         StringStruct(u'ProductVersion', u'1.3.4.0')])
+    ]),
+    VarFileInfo([VarStruct(u'Translation', [2052, 1200])])
+  ]
+)

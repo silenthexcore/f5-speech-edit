@@ -1,0 +1,51 @@
+# F5-TTS 语音编辑 — 运行环境依赖（安装版按需安装）
+# 安装包只带界面壳；首次使用时由 app/environment.py 创建独立 Python 3.11 环境，
+# 先按显卡安装 CUDA 12.1 或 CPU 版 torch 2.5.1，再安装本文件。
+# 源码开发请用 requirements.txt（额外包含 PySide6）。
+#
+# 注意：
+# - 不要在下面写 torch / torchaudio / torchvision，environment.py 会单独安装并用
+#   runtime-constraints.txt 锁定版本，防止其它依赖把 torch 升级掉。
+# - f5-tts 本体由 environment.py 用 --no-deps 单独安装：它的依赖里带着
+#   gradio / wandb / datasets / torchcodec 等训练与界面库，推理用不到。
+# - 安装版运行环境固定用 Python 3.11 + numpy 2；源码开发在 Python 3.10 上
+#   需要 numpy 1.26.4 + ml_dtypes 0.5.1（onnx-weekly 的兼容组合）。
+
+# 语音识别
+faster-whisper>=1.0,<2
+
+# 人声分离（RoFormer / MDX23C / UVR-FT / Demucs）
+demucs==4.1.0
+audio-separator==0.48.0
+onnxruntime>=1.17,<2
+onnx>=1.14
+
+# F5-TTS 推理依赖（f5-tts.model 用到的那部分）
+torchdiffeq
+x_transformers>=1.31.14
+einx
+assoc_scan
+torch_einops_utils
+ema_pytorch>=0.5.2
+pypinyin
+rjieba
+omegaconf>=2.3
+hydra-core>=1.3
+vocos
+encodec==0.1.1
+einops
+safetensors
+
+# 音频处理与通用运行时
+numpy>=2.0,<2.3; python_version >= "3.11"
+numpy==1.26.4; python_version <= "3.10"
+ml_dtypes==0.5.1; python_version <= "3.10"
+scipy>=1.13,<2
+soundfile>=0.12,<1
+librosa>=0.10,<0.12
+pydub>=0.25,<1
+imageio-ffmpeg>=0.5,<1
+huggingface_hub>=0.23,<3
+requests>=2.28
+PyYAML>=6
+tqdm>=4.66
